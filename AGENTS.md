@@ -75,3 +75,10 @@ Passing code without an explanation, or an explanation that required line-by-lin
 - `references/`: verified external facts and version-sensitive links.
 
 Preserve unrelated edits. At the end of a completed lesson, record the actual outcome, misconceptions, evidence, remaining uncertainty, mastery state, and next target. Never claim a command or test ran unless it actually ran or the learner explicitly supplied its output.
+
+## GitHub 课程同步
+
+- 课程完成或明确停止后，先把实际证据写入最新的 `daily/*.md`，再运行 `scripts/sync_completed_lesson.ps1`。
+- 同步脚本只允许提交 `PROGRESS.md`、`daily/`、`exercises/`、`experiments/` 和 `notes/` 中已有的改动；它不会移动文件、生成答案或把导师内容伪装成学习者成果。
+- 最新课程记录标记为“进行中”、暂存区已有改动、当前分支不可推送或出现无关目录改动时，脚本必须停止并报告原因。
+- 课程同步使用当前分支推送到已配置的 `origin`；不得使用 `git add -A` 静默混入无关改动。

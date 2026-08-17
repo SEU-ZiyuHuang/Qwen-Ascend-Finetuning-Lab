@@ -35,6 +35,7 @@
 - [`exercises/`](exercises/)：进行中的题目、尝试、错误与复盘。
 - [`daily/`](daily/)：每次完成后的学习证据。
 - [`PROGRESS.md`](PROGRESS.md)：唯一的长期掌握状态看板。
+- [`scripts/sync_completed_lesson.ps1`](scripts/sync_completed_lesson.ps1)：课程完成后，安全提交并推送本节学习改动。
 - [`references/`](references/)：版本敏感的官方资料与核对日期。
 - `experiments/`：验收通过的学习者代码，不存导师代写答案。
 - `notes/`：验收通过的学习者总结，不存预制长篇讲义。
