@@ -5,3 +5,8 @@
 """
 
 # 在这里写你的第一次尝试。
+import torch
+a = torch.tensor([10.0, 20, 30, 40, 50])
+print(a)
+print(a.shape)
+print(a.dtype)
