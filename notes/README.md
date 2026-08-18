@@ -1,12 +1,13 @@
-# Notes
+# Accepted notes
 
-按学习阶段记录理论笔记。
+这里只保存学习者在验收后用自己的话写出的知识总结，不把导师生成的长篇讲义当成掌握证据。
 
-推荐结构：
+每份笔记至少回答：
 
-- 01-pytorch-tensor
-- 02-transformer
-- 03-llm-basics
-- 04-sft-lora
-- 05-ascend-stack
-- 06-distributed-training
+1. 这个概念是什么、为什么存在；
+2. 最小例子是什么；
+3. 常见边界或错误是什么；
+4. 我亲手运行/推导了什么；
+5. 它与 Qwen、微调、部署或 Ascend 有什么联系。
+
+当前阶段：Phase 00。首份 Tensor 笔记要等练习 01 验收后由学习者重新撰写。

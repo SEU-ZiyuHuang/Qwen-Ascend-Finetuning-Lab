@@ -1,79 +1,62 @@
 # Qwen-Ascend-Finetuning-Lab
 
-面向 **Qwen 大模型 + 华为昇腾 Ascend NPU** 的专题学习与工程实践仓库。
+这是一个以 **Qwen3.6-35B-A3B + 昇腾 Ascend** 为最终工程目标、以“你亲手解释、编写、运行和排错”为学习证据的长期实验仓库。
 
-本仓库以“先理解，再实现，最后部署”为主线，从 PyTorch/Tensor 基础开始，逐步学习 Transformer、LLM 推理、SFT/LoRA 微调、Ascend 软件栈以及多卡并行，最终目标是能够独立理解并完成 Qwen 系列模型在昇腾环境中的推理、微调与服务化部署。
-
-## 学习主线
+仓库不会提前堆满答案。每次只推进一个小能力，按下面的闭环学习：
 
 ```text
-PyTorch / Tensor
-        ↓
-Neural Network Basics
-        ↓
-Tokenizer / Embedding / Attention
-        ↓
-Transformer / LLM
-        ↓
-Inference / SFT / LoRA
-        ↓
-GPU / NPU / Memory
-        ↓
-CANN / torch_npu / MindSpeed
-        ↓
-Distributed Training / Inference
-        ↓
-Qwen + Ascend End-to-End Practice
+短讲一个概念
+      ↓
+先预测或解释
+      ↓
+独立写一个小练习
+      ↓
+运行并保留输出/错误
+      ↓
+逐点复盘与边界测试
+      ↓
+通过验收后沉淀到 notes/experiments/
 ```
 
-## Repository Structure
+## 从这里开始
+
+1. 查看 [`PROGRESS.md`](PROGRESS.md)，只做“当前任务”。
+2. 打开当前练习 [`exercises/phase-00/01-first-tensor/README.md`](exercises/phase-00/01-first-tensor/README.md)。
+3. 在 `submission.py` 中写第一次尝试，即使报错也保留。
+4. 把代码和完整运行输出交给导师检查；没有验收前不进入下一课。
+
+当前证据状态：Tensor 已被讲解，但还没有收到学习者独立代码与运行结果，因此仍是 **🟡 巩固中**，不能标记为掌握。
+
+## 教学系统
+
+- [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md)：师生约定、提示等级和验收规则。
+- [`ROADMAP.md`](ROADMAP.md)：从小白到目标项目的能力门槛。
+- [`curriculum/`](curriculum/)：各阶段课程与每课验收条件。
+- [`exercises/`](exercises/)：进行中的题目、尝试、错误与复盘。
+- [`daily/`](daily/)：每次完成后的学习证据。
+- [`PROGRESS.md`](PROGRESS.md)：唯一的长期掌握状态看板。
+- [`scripts/sync_completed_lesson.ps1`](scripts/sync_completed_lesson.ps1)：课程完成后，安全提交并推送本节学习改动。
+- [`references/`](references/)：版本敏感的官方资料与核对日期。
+- `experiments/`：验收通过的学习者代码，不存导师代写答案。
+- `notes/`：验收通过的学习者总结，不存预制长篇讲义。
+
+## 能力主线
 
 ```text
-Qwen-Ascend-Finetuning-Lab/
-├── README.md
-├── ROADMAP.md
-├── .gitignore
-├── notes/                  # 按主题整理的学习笔记
-├── experiments/            # 可运行的小实验
-├── ascend/                 # 昇腾专项知识与实践
-├── docs/                   # 调研、架构图和阶段总结
-├── scripts/                # 后续部署/训练辅助脚本
-└── data/                   # 仅放公开/脱敏示例数据说明
+Python / PyTorch 基础
+→ 训练循环与调试
+→ Tokenizer / Embedding / Attention / Transformer
+→ 小模型推理、SFT、LoRA 与评估
+→ Linux / CANN / torch_npu / HCCL / vLLM Ascend / MindSpeed-LLM
+→ Qwen3.6-35B-A3B 资源规划
+→ Ascend 推理、微调、评估、服务化与性能报告
 ```
 
-## Learning Method
+路线按“掌握门槛”推进，不按日历强行赶课。每 5 次学习进行一次检查点；基础薄弱就插入前置课，提前完成就做迁移题或边界测试。
 
-每个主题尽量遵循统一闭环：
+## 安全边界
 
-1. **Concept**：能用自己的话解释核心概念。
-2. **Minimal Code**：完成一个最小可运行实验。
-3. **Check Questions**：回答 3–5 个检查题。
-4. **Engineering Link**：说明它与 Qwen / Ascend 的关系。
-5. **Daily/Weekly Note**：记录今天学了什么、还有什么没懂。
-
-## Current Stage
-
-当前阶段：**Foundation — PyTorch / Tensor / Neural Network Basics**。
-
-近期不追求直接把 35B 模型跑起来，而是先建立完整知识框架，为后续拿到 Ascend 910B 环境后的部署与微调做好准备。
-
-## Safety Note
-
-- 不上传公司内部数据、账号、密钥、服务器地址或未公开文档。
-- `data/` 仅用于公开数据、合成数据或经过确认可公开的脱敏样例。
-- 真实环境配置通过本地环境变量或私有配置管理，不提交到 Git。
-
-## Target
-
-最终能够清晰解释并实践：
-
-```text
-Qwen
-→ PyTorch
-→ SFT / LoRA
-→ Memory & Parallelism
-→ torch_npu
-→ CANN
-→ Ascend 910B
-→ Inference / Fine-tuning / Serving
-```
+- 不提交公司内部数据、密钥、服务器地址、访问令牌或未公开文档。
+- `data/` 只放公开、合成或确认可公开的脱敏样例。
+- 大模型权重、训练产物和真实环境配置不进入 Git。
+- 昇腾软件栈与模型兼容性会变化，执行项目前必须重新核对 [`references/official-stack.md`](references/official-stack.md)。
